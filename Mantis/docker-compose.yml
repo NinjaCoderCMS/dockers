@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:10.5
+    container_name: mantisbt_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: mantisbt
+      MYSQL_USER: mantis
+      MYSQL_PASSWORD: mantispass
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  mantisbt:
+    image: vimagick/mantisbt
+    container_name: mantisbt_web
+    restart: always
+    ports:
+      - "8989:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: mantisbt
+      DB_USER: mantis
+      DB_PASSWORD: mantispass
+    depends_on:
+      - db
+
+volumes:
+  db_data:
